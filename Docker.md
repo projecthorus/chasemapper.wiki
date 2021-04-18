@@ -72,7 +72,15 @@ You must then remove and recreate the container to use the newly pulled version,
 docker pull ghcr.io/projecthorus/chasemapper:latest
 docker stop chasemapper
 docker rm chasemapper
-docker run -d --name chasemapper --restart="always" --device=/dev/bus/usb -v ~/chasemapper/horusmapper.cfg:/opt/chasemapper/horusmapper.cfg:ro -v ~/chasemapper/log_files/:/opt/chasemapper/log_files/ -p 5000:5000 ghcr.io/projecthorus/chasemapper:latest
+docker run \
+  -d \
+  --name chasemapper \
+  --restart="always" \
+  --device=/dev/bus/usb \
+  --network=host \
+  -v ~/chasemapper/horusmapper.cfg:/opt/chasemapper/horusmapper.cfg:ro \
+  -v ~/chasemapper/log_files/:/opt/chasemapper/log_files/ \
+  ghcr.io/projecthorus/chasemapper:latest
 ```
 
 ### Restarting the container
