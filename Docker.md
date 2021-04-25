@@ -33,10 +33,13 @@ A quick way to create these files, assuming you want to store them in your home 
 
 ```sh
 mkdir -p ~/chasemapper/log_files
+mkdir -p ~/Maps
 curl -o ~/chasemapper/horusmapper.cfg https://raw.githubusercontent.com/projecthorus/chasemapper/master/horusmapper.cfg.example
 ```
 
 Making sure to edit `~/chasemapper/horusmapper.cfg` to your requirements.
+
+If you are intending to use offline maps (see here)
 
 ### Running the container
 
@@ -49,10 +52,11 @@ docker run \
   --network=host \
   -v ~/chasemapper/horusmapper.cfg:/opt/chasemapper/horusmapper.cfg:ro \
   -v ~/chasemapper/log_files/:/opt/chasemapper/log_files/ \
+  -v ~/Maps/:/opt/chasemapper/Maps/ \
   ghcr.io/projecthorus/chasemapper:latest
 ```
 
-Substitute `~/chasemapper/horusmapper.cfg` and `~/chasemapper/log_files/` in the above command with the relevant local paths on your Docker host if not storing these in your home directory as per the above examples.
+Substitute `~/chasemapper/horusmapper.cfg`, `~/chasemapper/log_files/` and `~/Maps/` in the above command with the relevant local paths on your Docker host if not storing these in your home directory as per the above examples.
 
 `--restart="always"` will result in the container automatically restarting after a failure or host system reboot.
 
@@ -80,6 +84,7 @@ docker run \
   --network=host \
   -v ~/chasemapper/horusmapper.cfg:/opt/chasemapper/horusmapper.cfg:ro \
   -v ~/chasemapper/log_files/:/opt/chasemapper/log_files/ \
+  -v ~/Maps/:/opt/chasemapper/Maps/ \
   ghcr.io/projecthorus/chasemapper:latest
 ```
 
