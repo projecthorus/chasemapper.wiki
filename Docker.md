@@ -48,7 +48,7 @@ docker run \
   -d \
   --name chasemapper \
   --restart="always" \
-  --device=/dev/ttyACM0 \ # Remove if not using a GPS at /dev/ttyACM0
+  --device=/dev/ttyACM0 \
   --network=host \
   -v ~/chasemapper/horusmapper.cfg:/opt/chasemapper/horusmapper.cfg:ro \
   -v ~/chasemapper/log_files/:/opt/chasemapper/log_files/ \
