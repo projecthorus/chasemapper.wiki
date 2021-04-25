@@ -48,7 +48,7 @@ docker run \
   -d \
   --name chasemapper \
   --restart="always" \
-  --device=/dev/bus/usb \
+  --device=/dev/ttyACM0 \ # Remove if not using a GPS at /dev/ttyACM0
   --network=host \
   -v ~/chasemapper/horusmapper.cfg:/opt/chasemapper/horusmapper.cfg:ro \
   -v ~/chasemapper/log_files/:/opt/chasemapper/log_files/ \
@@ -57,6 +57,8 @@ docker run \
 ```
 
 Substitute `~/chasemapper/horusmapper.cfg`, `~/chasemapper/log_files/` and `~/Maps/` in the above command with the relevant local paths on your Docker host if not storing these in your home directory as per the above examples.
+
+`--device=/dev/ttyACM0` should reflect the location of your GPS device. If not using a GPS device, remove this line.
 
 `--restart="always"` will result in the container automatically restarting after a failure or host system reboot.
 
@@ -80,7 +82,7 @@ docker run \
   -d \
   --name chasemapper \
   --restart="always" \
-  --device=/dev/bus/usb \
+  --device=/dev/ttyACM0 \ # Remove if not using a GPS at /dev/ttyACM0
   --network=host \
   -v ~/chasemapper/horusmapper.cfg:/opt/chasemapper/horusmapper.cfg:ro \
   -v ~/chasemapper/log_files/:/opt/chasemapper/log_files/ \
