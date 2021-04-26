@@ -145,7 +145,7 @@ services:
   chasemapper:
     container_name: chasemapper
     devices:
-      - /dev/bus/usb
+      - /dev/ttyACM0
     image: ghcr.io/projecthorus/chasemapper:latest
     network: host
     restart: always
@@ -158,5 +158,7 @@ volumes:
 ```
 
 `horusmapper.cfg` should be configured as per [the guidelines in `README.md`](https://github.com/projecthorus/chasemapper/blob/master/README.md#configuration--startup). An example `horusmapper.cfg` can be found [here](https://raw.githubusercontent.com/projecthorus/chasemapper/master/horusmapper.cfg.example).
+
+`/dev/ttyACM0` should reflect the location of your GPS device (e.g. this could be `/dev/ttyUSB0`). If not using a GPS device, remove the `device` section.
 
 For help getting started with Docker Compose, @mikenye's [ADS-B Reception, Decoding & Sharing with Docker](https://mikenye.gitbook.io/ads-b/setting-up-the-host-system/install-docker-compose) guide is a great resource.
