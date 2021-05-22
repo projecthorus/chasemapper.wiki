@@ -39,7 +39,7 @@ curl -o ~/chasemapper/horusmapper.cfg https://raw.githubusercontent.com/projecth
 
 Making sure to edit `~/chasemapper/horusmapper.cfg` to your requirements.
 
-If you are intending to use offline maps (see here)
+If you are intending to use offline maps [see here](https://github.com/projecthorus/chasemapper#offline-mapping-via-foxtrotgpss-tile-cache).
 
 ### Running the container
 
