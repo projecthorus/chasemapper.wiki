@@ -53,8 +53,9 @@ docker run \
   -v ~/chasemapper/horusmapper.cfg:/opt/chasemapper/horusmapper.cfg:ro \
   -v ~/chasemapper/log_files/:/opt/chasemapper/log_files/ \
   -v ~/Maps/:/opt/chasemapper/Maps/ \
-  ghcr.io/projecthorus/chasemapper:latest
+  ghcr.io/projecthorus/chasemapper:v1.3.4.1
 ```
+NOTE: Above command uses a specific image ID due to some ongoing issues.
 
 Substitute `~/chasemapper/horusmapper.cfg`, `~/chasemapper/log_files/` and `~/Maps/` in the above command with the relevant local paths on your Docker host if not storing these in your home directory as per the above examples.
 
