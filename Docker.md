@@ -46,6 +46,7 @@ If you are intending to use offline maps [see here](https://github.com/projectho
 ```sh
 docker run \
   -d \
+  -t \
   --name chasemapper \
   --restart="always" \
   --device=/dev/ttyACM0 \
@@ -150,6 +151,7 @@ services:
     image: ghcr.io/projecthorus/chasemapper:latest
     network: host
     restart: always
+    tty: true
     volumes:
       - ./horusmapper.cfg:/opt/chasemapper/horusmapper.cfg:ro
       - chasemapper_logs:/opt/chasemapper/log_files/
