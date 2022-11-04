@@ -91,6 +91,7 @@ docker run \
   -v ~/Maps/:/opt/chasemapper/Maps/ \
   ghcr.io/projecthorus/chasemapper:latest
 ```
+Make sure to set your USB GPS device as appropriate!
 
 ### Restarting the container
 
