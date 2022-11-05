@@ -66,6 +66,17 @@ Substitute `~/chasemapper/horusmapper.cfg`, `~/chasemapper/log_files/` and `~/Ma
 
 Once running, you can access the Web UI through `http://<docker-host>:5001`.
 
+### Debian / Raspbian Buster Users - IMPORTANT
+
+If you are running Debian or Raspbian Buster, there is a known library incompatibility issue which will cause our docker images to not run, and may result in errors along the lines of:
+```
+Fatal Python error: init_interp_main: can't initialize time
+Python runtime state: core initialized
+PermissionError: [Errno 1] Operation not permitted
+```
+
+If you can't update to a more recent version of Raspbian (recommended!) then the solutions listed here should help resolve the issues: https://docs.linuxserver.io/faq#resolution-2
+
 ## Other useful commands
 
 ### Pulling the latest version of the container
