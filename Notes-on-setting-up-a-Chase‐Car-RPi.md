@@ -302,3 +302,19 @@ If you want to add multiple connection options, you can create multiple .nmconne
 
 Reboot, and hopefully your RPi will jump onto the right network.
 
+### Things to do/check before you launch your balloon!
+* Turn on your tracking payloads a good 30 min before launch.
+* Set the wind model downloading.
+* Update the expected burst altitude and descent rate. This is important for accurate predictions during the ascent part of your flight.
+* ~20-10 min before launch, check they are being received by your system and showing up on ChaseMapper.
+* Check the SNR you are seeing off the payloads looks 'right'. If you're very near the payloads, then the SNR should be very high, like >20 dB.
+* On the SondeHub-Amateur Tracker:
+  * Check your payloads are showing up.
+  * Check the number of satellites used in the position solution (Unfortunately you can't yet do this on ChaseMapper). Do the payloads have decent GPS lock?
+* Just before launch, re-check you are receiving the payloads and that they have GPS lock still. Don't launch if the payloads don't have GPS lock!
+
+### After launch
+* You can expect the receive SNR to drop down as the payloads go further away, and end up in negative numbers. You will probably see low SNR if you end up directly beneath the payload due to antenna pattern nulls.
+* Keep an eye on the predicted landing location, and head that way ASAP!
+* After balloon burst, the prediction will go a bit wild while the payloads are in their initial descent. This will stabilise after a few minutes.
+* Keep following that predicted landing location! With luck you'll be in place to either watch the payloads land, or at least be close enough to get a telemetry position very close to the landing spot.
