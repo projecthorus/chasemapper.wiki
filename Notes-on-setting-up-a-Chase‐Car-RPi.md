@@ -262,7 +262,7 @@ Now, reboot (`sudo reboot`), then once rebooted, open up the ChaseMapper web int
 
 ## Final Setup and Usage on the day
 
-### Adding another WiFi Network (Raspibain Bookworm)
+### Adding another WiFi Network (Raspbian Bookworm)
 Once you know what wifi network you're going to run the RPi off on the day (e.g. some kind of 4G hotspot), you're going to need to setup the RPi to connect to this.
 
 If you can somehow get into your RPi via SSH (e.g. via ethernet), the you may be able to use the [nmcli utility to connect](https://www.makeuseof.com/connect-to-wifi-with-nmcli/)
@@ -301,3 +301,4 @@ sudo chown -R root:root /etc/NetworkManager/system-connections/wifi.nmconnection
 If you want to add multiple connection options, you can create multiple .nmconnection files. e.g. wifi2.nmconnection. You will also need to modify the `id` field in the file, and change the `uuid` to something unique (e.g. just bump the last character by one).
 
 Reboot, and hopefully your RPi will jump onto the right network.
+
