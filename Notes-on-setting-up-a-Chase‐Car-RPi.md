@@ -93,3 +93,34 @@ $GPGSV,3,3,10,31,50,127,38,50,48,340,38*75
 ... Ctrl-C to exit.
 ```
 
+## Setup Chasemapper
+```console
+mkdir -p ~/chasemapper/log_files
+mkdir -p ~/Maps
+curl -o ~/chasemapper/horusmapper.cfg https://raw.githubusercontent.com/projecthorus/chasemapper/master/horusmapper.cfg.example
+```
+
+Edit the horusmapper.cfg file with `nano ~/chasemapper/horusmapper.cfg`. I changed:
+* `default_profile` to 2 (which is the Horus Binary profile)
+* In the `[serial]` section changed `gps_port` to `/dev/ttyACM0`
+* In the `[predictor]` section, changed `model_download` to `python3 -m cusfpredict.gfs --lat=-33 --lon=139 --latdelta=10 --londelta=10 -f 24 -m 0p50 -o gfs` (which is appropriate for the Adelaide area)
+* In the `[offline_maps]` section, set `tile_server_enabled` to `True`
+* In the `[offline_maps]` section, comment out the `tile_server_path` that points to `/home/pi/Maps`, and uncomment the one lower down pointing to `/opt/chasemapper/Maps`
+* In the `[habitat]` section, set `habitat_call` to `CHASEBOX`
+
+Download and startup the chasemapper docker container with the multi-line command:
+```console
+docker run \
+  -d \
+  -t \
+  --name chasemapper \
+  --restart="always" \
+  --device=/dev/ttyACM0 \
+  --network=host \
+  -v ~/chasemapper/horusmapper.cfg:/opt/chasemapper/horusmapper.cfg:ro \
+  -v ~/chasemapper/log_files/:/opt/chasemapper/log_files/ \
+  -v ~/Maps/:/opt/chasemapper/Maps/ \
+  ghcr.io/projecthorus/chasemapper:latest
+```
+
+
