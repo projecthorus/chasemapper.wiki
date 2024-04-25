@@ -28,7 +28,7 @@ sudo apt-get upgrade
 
 Install the packages we need for HorusBinary:
 ```console
-sudo apt-get install cmake build-essential libusb-1.0-0-dev git python3-venv python3-crcmod python3-requests python3-pip sox bc rtl-sdr libatlas-base-dev libopenblas-dev
+sudo apt-get install cmake build-essential libusb-1.0-0-dev git python3-venv python3-crcmod python3-requests python3-pip sox bc rtl-sdr libatlas-base-dev libopenblas-dev screen
 ```
 
 Install docker (which we need for Chasemapper):
@@ -148,13 +148,116 @@ docker logs chasemapper
 Confirm the chasemapper web interface is accessible by visiting http://<your_pi_ip>:5001 in a web browser.
 
 Things worth testing now:
-* Confirm the chase car position is appearing on the map (this will require GPS lock).
+* Confirm the chase car position is appearing on the map (this will require GPS lock). You can also check the number of SVs tracked in the 'car' settings.
 * Confirm you can download a GFS model. (The 'Current Model' text should change to 'Started Downloader'). It may take quite a while for the GFS model to download, and depending on how broken the NOMADS grib-filter is on any particular day it may fail altogether. After a while it should change to something like `2024042418z (Offline)`
 * If you have added any offline map layers, check you can select them from the map layer list.
+* If you want, check you can upload your position to the [SondeHub-Amateur tracker](https://amateur.sondehub.org/) by enabling 'Chase Car Position Upload' in the car settings. By default this setting is disabled, so it will need to be turned on if you restart the RPi or Chasemapper.
 
 If you need to change any configuration settings, you can restart chasemapper with `docker restart chasemapper`
 
 
+## Setting up Horus Binary Reception
 
+### Downloading, Compiling, Installing
+```console
+git clone https://github.com/projecthorus/horusdemodlib.git
+cd horusdemodlib
+```
+
+```console
+mkdir build
+cd build
+cmake ..
+make
+ctest   (which should result in output ending in '100% tests passed', though it appears the RTTY ctests are currently failing. As long as the horus-binary ones pass we're OK...)
+sudo make install
+cd ../
+```
+
+```console
+python3 -m venv venv
+. venv/bin/activate
+pip install -r requirements.txt
+pip install horusdemodlib
+```
+
+### Configuration
+
+```console
+cp user.cfg.example user.cfg
+```
+
+Edit user.cfg (`nano user.cfg`):
+* `callsign` - This should match whatever you set for `habitat_call` when setting up Chasemapper further above.
+* `station_lat` and `station_lon` - Leave these at 0.0 for a chase car! Your position will be uploaded by Chasemapper
+* `radio_comment` and `antenna_comment` as desired...
+
+For our flights we're going to use the `start_dual_4fsk.sh` script as-is. If you are running different frequencies you may need to modify the frequency settings. 
+
+### Testing the Decoder
+Startup a test Horus Binary payload on an appropriate frequency. Then, run `start_dual_4fsk.sh`:
+
+```console
+./start_dual_4fsk.sh 
+Found horus_demod.
+Found bc.
+Entering venv.
+Using SDR Centre Frequency: 434195000 Hz.
+Using MFSK1 estimation range: 2500 - 7500 Hz
+Using MFSK2 estimation range: 12500 - 17500 Hz
+Using AGC.
+Setting estimator limits to 12500 to 17500 Hz.
+Setting estimator limits to 2500 to 7500 Hz.
+Found 1 device(s):
+  0:  Nooelec, NESDR SMArt v5, SN: 00000001
+
+Using device 0: Generic RTL2832U OEM
+Detached kernel driver
+Found Rafael Micro R820T tuner
+Tuner gain set to automatic.
+Tuned to 434579000 Hz.
+Oversampling input by: 32x.
+Oversampling output by: 1x.
+Buffer size: 5.33ms
+Allocating 15 zero-copy buffers
+Sampling at 1536000 S/s.
+Output at 48000 Hz.
+2024-04-25 11:47:10,427 INFO: Opened log file telemetry.log.
+2024-04-25 11:47:10,429 INFO: Attempting to download latest payload ID list from GitHub...
+2024-04-25 11:47:10,435 INFO: Opened log file telemetry.log.
+2024-04-25 11:47:10,436 INFO: Attempting to download latest payload ID list from GitHub...
+2024-04-25 11:47:11,485 INFO: Attempting to download latest custom field list from GitHub...
+2024-04-25 11:47:11,495 INFO: Attempting to download latest custom field list from GitHub...
+2024-04-25 11:47:12,478 INFO: Payload list contains 438 entries.
+2024-04-25 11:47:12,480 INFO: Custom Field list contains 15 entries.
+2024-04-25 11:47:12,480 INFO: Payload list contains 438 entries.
+2024-04-25 11:47:12,481 INFO: Custom Field list contains 15 entries.
+2024-04-25 11:47:12,483 INFO: Sondehub Amateur Uploader - Started Sondehub Amateur Uploader Thread.
+2024-04-25 11:47:12,485 INFO: Sondehub Amateur Uploader - Started Sondehub Amateur Uploader Thread.
+2024-04-25 11:47:12,486 INFO: Using User Callsign: CHASEBOX
+2024-04-25 11:47:12,484 INFO: Using User Callsign: CHASEBOX
+2024-04-25 11:47:12,497 INFO: Started Horus Demod Uploader. Hit CTRL-C to exit.
+2024-04-25 11:47:12,498 INFO: Started Horus Demod Uploader. Hit CTRL-C to exit.
+2024-04-25 11:47:14,205 INFO: Sondehub Amateur Uploader - Uploaded station information to Sondehub.
+2024-04-25 11:47:14,607 INFO: Sondehub Amateur Uploader - Uploaded station information to Sondehub.
+2024-04-25 11:47:16,437 INFO: Received raw binary packet: <Removed>
+2024-04-25 11:47:16,468 INFO: Decoded Binary Packet (SNR 14.3 dB): $$FLIGHTDESIGN2,52,02:17:11,-34.00000,138.00000,106,0,6,33,1.41,-0.01,0.0,0,0.0*9AC4
+2024-04-25 11:47:18,110 INFO: Sondehub Amateur Uploader - Uploaded 1 telemetry packets to Sondehub Amateur in 1.5 seconds.
+```
+You can then Ctrl-C this.
+
+This should also upload telemetry which should be visible on the SondeHub-Amateur tracker, assuming your payload has GPS lock.
+
+### Starting up the decoder on boot
+
+Edit /etc/rc.local using `sudo nano /etc/rc.local` and add the following lines *above* the `exit 0` line:
+
+```
+sleep 30
+su - pi -c "screen -dm -S horus /home/pi/horusdemodlib/start_dual_4fsk.sh"
+```
+This gives a little time for the RPi to get network connectivity before the Horus Demod tries to start up and download files from SondeHub.
+
+Now, reboot (`sudo reboot`), then once rebooted, open up the ChaseMapper web interface and confirm you are receiving telemetry!
 
 
