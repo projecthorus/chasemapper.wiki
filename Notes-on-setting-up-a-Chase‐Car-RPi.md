@@ -108,6 +108,12 @@ Edit the horusmapper.cfg file with `nano ~/chasemapper/horusmapper.cfg`. I chang
 * In the `[offline_maps]` section, comment out the `tile_server_path` that points to `/home/pi/Maps`, and uncomment the one lower down pointing to `/opt/chasemapper/Maps`
 * In the `[habitat]` section, set `habitat_call` to `CHASEBOX`
 
+You can grab a modified horusmapper.cfg file with the above changes by running:
+```console
+curl -o ~/chasemapper/horusmapper.cfg curl -o test.cfg https://gist.githubusercontent.com/darksidelemm/323872f897881845e5e68315fd563833/raw/410a6e58f6979928a6181c29f70b357a0dc0fe16/horusmapper.cfg
+```
+... though please change the `habitat_call` setting!!!
+
 Download and startup the chasemapper docker container with the multi-line command:
 ```console
 docker run \
