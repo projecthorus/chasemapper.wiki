@@ -1,4 +1,6 @@
-Some rough notes on setting up a Raspberry Pi to act as a Horus Binary 'chase car pi' from scratch.
+**Last Updated:** 2024-04-25
+
+These are some rough notes I put together while building up a Raspberry Pi for use by a visitor who was wanting to chase a balloon launch flying a Horus Binary tracking payload. They describe the steps required in setting up a Raspberry Pi from scratch with both [ChaseMapper](https://github.com/projecthorus/chasemapper) and the [horusdemodlib](https://github.com/projecthorus/horusdemodlib/wiki) decoder.
 
 ## Hardware Used
 * Raspberry Pi 3B
