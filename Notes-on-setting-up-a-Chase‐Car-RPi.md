@@ -262,7 +262,42 @@ Now, reboot (`sudo reboot`), then once rebooted, open up the ChaseMapper web int
 
 ## Final Setup and Usage on the day
 
-### Adding another WiFi Network
+### Adding another WiFi Network (Raspibain Bookworm)
 Once you know what wifi network you're going to run the RPi off on the day (e.g. some kind of 4G hotspot), you're going to need to setup the RPi to connect to this.
 
-<This just became super complicated in Raspbian Bookworm... still figuring it out>
+If you can somehow get into your RPi via SSH (e.g. via ethernet), the you may be able to use the [nmcli utility to connect](https://www.makeuseof.com/connect-to-wifi-with-nmcli/)
+
+Otherwise, we're going to have to mess about with Network Manager configuration files.
+
+Create a new wifi connection setting file: `sudo nano /etc/NetworkManager/system-connections/wifi.nmconnection`
+```
+[connection]
+id=wifi
+uuid=95b17351-297c-4d9c-90f9-669d3ab81464
+type=wifi
+autoconnect_priority=2
+[wifi]
+mode=infrastructure
+ssid=YOUR_SSID_HERE
+hidden=false
+[ipv4]
+method=auto
+[ipv6]
+addr-gen-mode=default
+method=auto
+[proxy]
+[wifi-security]
+key-mgmt=wpa-psk
+psk=YOUR_PASSWORD_HERE
+```
+Note: The autoconnect_priority setting tells Network Manager to prefer this connection over the default connection you set up with RPi Imager. Higher number = higher priority, with the default value being 0.
+
+This file then need to have its permissions modified for Network Manager to be happy with it:
+```
+sudo chmod -R 600 /etc/NetworkManager/system-connections/wifi.nmconnection
+sudo chown -R root:root /etc/NetworkManager/system-connections/wifi.nmconnection
+```
+
+If you want to add multiple connection options, you can create multiple .nmconnection files. e.g. wifi2.nmconnection. You will also need to modify the `id` field in the file, and change the `uuid` to something unique (e.g. just bump the last character by one).
+
+Reboot, and hopefully your RPi will jump onto the right network.
