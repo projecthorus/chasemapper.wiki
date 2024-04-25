@@ -18,6 +18,8 @@ Some notes made while setting up a RPi3 for a visitor to use on an upcoming ball
 * Found the RPi's IP address from my local DHCP server info.
 * SSH'd into the RPi from another machine (`ssh pi@ip-address`). If you're lucky then hostname lookup might work and you can use `ssh pi@chasebox.local`
 
+You could do all the following setup by plugging in a screen and keyboard, but since we're not going to have that available in the car, I find it best to log in via SSH.
+
 Update APT repositories and upgrade any out-of-date packages:
 ```console
 sudo apt-get update
@@ -42,8 +44,52 @@ sudo usermod -aG dialout $(whoami)
 sudo wget -O /etc/udev/rules.d/20-rtlsdr.rules https://raw.githubusercontent.com/osmocom/rtl-sdr/master/rtl-sdr.rules
 ```
 
-Plug in the RTLSDR and the GPS receiver, and reboot. 
+Plug in the RTLSDR and the GPS receiver, and reboot (`sudo reboot`). 
 
+## Testing the RTLSDR and GPS Receiver
+SSH back into the RPi.
 
+Test the RTLSDR using rtl_test. Ctrl-C to stop the testing.
+```console
+$ rtl_test
+Found 1 device(s):
+  0:  Nooelec, NESDR SMArt v5, SN: 00000001
 
+Using device 0: Generic RTL2832U OEM
+Detached kernel driver
+Found Rafael Micro R820T tuner
+Supported gain values (29): 0.0 0.9 1.4 2.7 3.7 7.7 8.7 12.5 14.4 15.7 16.6 19.7 20.7 22.9 25.4 28.0 29.7 32.8 33.8 36.4 37.2 38.6 40.2 42.1 43.4 43.9 44.5 48.0 49.6 
+[R82XX] PLL not locked!
+Sampling at 2048000 S/s.
+
+Info: This tool will continuously read from the device, and report if
+samples get lost. If you observe no further output, everything is fine.
+
+Reading samples in async mode...
+Allocating 15 zero-copy buffers
+lost at least 76 bytes
+^CSignal caught, exiting!
+
+User cancel, exiting...
+```
+
+Test the GPS output using `cat /dev/ttyACM0`:
+```console
+$ cat /dev/ttyACM0
+$GPRMC,013316.00,A,3443.00000,S,13841.00000,E,0.089,,250424,,,D*67
+
+$GPVTG,,T,,M,0.089,N,0.164,K,D*24
+
+$GPGGA,013316.00,3443.00000,S,13841.00000,E,2,07,1.54,103.1,M,-2.8,M,,0000*5A
+
+$GPGSA,A,3,03,21,02,31,04,16,28,,,,,,2.98,1.54,2.56*09
+
+$GPGSV,3,1,10,02,35,339,38,03,70,193,43,04,54,245,36,06,05,213,25*73
+
+$GPGSV,3,2,10,16,15,046,26,21,24,353,38,26,27,080,19,28,20,138,29*7F
+
+$GPGSV,3,3,10,31,50,127,38,50,48,340,38*75
+
+... Ctrl-C to exit.
+```
 
