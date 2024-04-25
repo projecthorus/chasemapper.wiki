@@ -94,11 +94,15 @@ $GPGSV,3,3,10,31,50,127,38,50,48,340,38*75
 ```
 
 ## Setup Chasemapper
+Setup the required directories with:
+
 ```console
 mkdir -p ~/chasemapper/log_files
 mkdir -p ~/Maps
 curl -o ~/chasemapper/horusmapper.cfg https://raw.githubusercontent.com/projecthorus/chasemapper/master/horusmapper.cfg.example
 ```
+
+### Configuration
 
 Edit the horusmapper.cfg file with `nano ~/chasemapper/horusmapper.cfg`. I changed:
 * `default_profile` to 2 (which is the Horus Binary profile)
@@ -110,9 +114,16 @@ Edit the horusmapper.cfg file with `nano ~/chasemapper/horusmapper.cfg`. I chang
 
 You can grab a modified horusmapper.cfg file with the above changes by running:
 ```console
-curl -o ~/chasemapper/horusmapper.cfg curl -o test.cfg https://gist.githubusercontent.com/darksidelemm/323872f897881845e5e68315fd563833/raw/410a6e58f6979928a6181c29f70b357a0dc0fe16/horusmapper.cfg
+curl -o ~/chasemapper/horusmapper.cfg curl -o test.cfg https://gist.githubusercontent.com/darksidelemm/323872f897881845e5e68315fd563833/raw/bc0895ef9cc0c144b98cad6d6744cc58fb27730c/horusmapper.cfg
 ```
 ... though please change the `habitat_call` setting!!!
+
+### Offline Maps (Offline)
+There's some notes on offline map downloading here: https://github.com/projecthorus/chasemapper?tab=readme-ov-file#offline-mapping
+
+If you have downloaded maps, these need to be placed into the /home/pi/Maps/ directory.
+
+### Startup
 
 Download and startup the chasemapper docker container with the multi-line command:
 ```console
@@ -128,5 +139,22 @@ docker run \
   -v ~/Maps/:/opt/chasemapper/Maps/ \
   ghcr.io/projecthorus/chasemapper:latest
 ```
+
+The log output from the docker image can be checked for errors using:
+```console
+docker logs chasemapper
+```
+
+Confirm the chasemapper web interface is accessible by visiting http://<your_pi_ip>:5001 in a web browser.
+
+Things worth testing now:
+* Confirm the chase car position is appearing on the map (this will require GPS lock).
+* Confirm you can download a GFS model. (The 'Current Model' text should change to 'Started Downloader'). It may take quite a while for the GFS model to download, and depending on how broken the NOMADS grib-filter is on any particular day it may fail altogether. After a while it should change to something like `2024042418z (Offline)`
+* If you have added any offline map layers, check you can select them from the map layer list.
+
+If you need to change any configuration settings, you can restart chasemapper with `docker restart chasemapper`
+
+
+
 
 
