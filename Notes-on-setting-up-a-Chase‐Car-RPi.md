@@ -16,12 +16,12 @@ Some notes made while setting up a RPi3 for a visitor to use on an upcoming ball
 
 ## RPi Initial Setup
 * Found the RPi's IP address from my local DHCP server info.
-* SSH'd into the RPi from another machine (`ssh pi@ip-address`)
+* SSH'd into the RPi from another machine (`ssh pi@ip-address`). If you're lucky then hostname lookup might work and you can use `ssh pi@chasebox.local`
 
 Update APT repositories and upgrade any out-of-date packages:
 ```console
-$ sudo apt-get update
-$ sudo apt-get upgrade
+sudo apt-get update
+sudo apt-get upgrade
 ```
 
 Install the packages we need for HorusBinary:
