@@ -3,8 +3,10 @@
 These are some rough notes I put together while building up a Raspberry Pi for use by a visitor who was wanting to chase a balloon launch flying a Horus Binary tracking payload. They describe the steps required in setting up a Raspberry Pi from scratch with both [ChaseMapper](https://github.com/projecthorus/chasemapper) and the [horusdemodlib](https://github.com/projecthorus/horusdemodlib/wiki) decoder.
 
 ## Hardware Used
-* Raspberry Pi 3B
-  * A RPi 3 or newer will work fine
+* Raspberry Pi 3B or newer
+  * A RPi 3B or newer will work fine.
+  * Watch out with the newer higher-power units, as these can overheat. 
+  * Also make sure whatever unit you buy will work on the WiFi band your hotspot uses! Some RPi's won't do 5GHz WiFi.
 * RTLSDR
   * I generally use the [RTLSDR v3](https://www.rtl-sdr.com/tag/buy/) units.
   * Other brands/versions will probably work OK, just watch out for driver issues with the very recent units (e.g. the RTLSDR v4) that may require you to compile the rtlsdr drivers from source. With the v3 you won't have these problems.
