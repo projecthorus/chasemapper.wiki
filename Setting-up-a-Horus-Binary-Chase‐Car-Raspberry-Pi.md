@@ -9,7 +9,7 @@ These are some rough notes I put together while building up a Raspberry Pi for u
   * I generally use the [RTLSDR v3](https://www.rtl-sdr.com/tag/buy/) units.
   * Other brands/versions will probably work OK, just watch out for driver issues with the very recent units (e.g. the RTLSDR v4) that may require you to compile the rtlsdr drivers from source. With the v3 you won't have these problems.
 * Antenna for 434 MHz
-  * Lots of options to choose from here. I'd suggest something with lower gain (too high gain and you may have trouble receiving signals from high elevations) like a 1/4-wave.
+  * Lots of options to choose from here. I'd suggest something with lower gain like a 1/4-wave. Too high gain and you may have trouble receiving signals from very high elevations.
   * Commercial antennas from Diamond, e.g. the [MR77](https://www.diamondantenna.net/mr77.html) are suitable.
   * Even cheapie [1/4-wave magmounts from Aliexpress](https://vi.aliexpress.com/item/32830177545.html) can be good enough for this!
 * USB GPS Receiver
