@@ -1,11 +1,23 @@
-**Last Updated:** 2024-04-25
+**Last Updated:** 2024-05-02
 
 These are some rough notes I put together while building up a Raspberry Pi for use by a visitor who was wanting to chase a balloon launch flying a Horus Binary tracking payload. They describe the steps required in setting up a Raspberry Pi from scratch with both [ChaseMapper](https://github.com/projecthorus/chasemapper) and the [horusdemodlib](https://github.com/projecthorus/horusdemodlib/wiki) decoder.
 
 ## Hardware Used
 * Raspberry Pi 3B
-* RTLSDR (NESDR Smart V5)
-* GPS Receiver (some kind of uBlox receiver, appears as /dev/ttyACM0)
+  * A RPi 3 or newer will work fine
+* RTLSDR
+  * I generally use the [RTLSDR v3](https://www.rtl-sdr.com/tag/buy/) units.
+  * Other brands/versions will probably work OK, just watch out for driver issues with the very recent units (e.g. the RTLSDR v4) that may require you to compile the rtlsdr drivers from source. With the v3 you won't have these problems.
+* Antenna for 434 MHz
+  * Lots of options to choose from here. I'd suggest something with lower gain (too high gain and you may have trouble receiving signals from high elevations) like a 1/4-wave.
+  * Commercial antennas from Diamond, e.g. the [MR77](https://www.diamondantenna.net/mr77.html) are suitable.
+  * Even cheapie [1/4-wave magmounts from Aliexpress](https://vi.aliexpress.com/item/32830177545.html) can be good enough for this!
+* USB GPS Receiver
+  * I use [these uBlox-based units from Core Electronics](https://core-electronics.com.au/usb-gps-receiver-2m-extension-cable.html)
+* Some kind of power supply for your RPi
+  * Various USB battery banks will work. Make sure you have some idea of how long they will last!
+* A 3G/4G/5G WiFi hotspot for your RPi to connect to.
+* A tablet computer or some other computer (7" or bigger screen recommended) to display the ChaseMapper webpage.
 
 ## Installing Raspbian
 * I used the [Raspberry Pi Imager](https://core-electronics.com.au/guides/raspberry-pi-imager/)
