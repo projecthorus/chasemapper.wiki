@@ -1,6 +1,8 @@
-**Last Updated:** 2024-05-02
+**Last Updated:** 2024-05-16
 
 These are some rough notes I put together while building up a Raspberry Pi for use by a visitor who was wanting to chase a balloon launch flying a Horus Binary tracking payload. They describe the steps required in setting up a Raspberry Pi from scratch with both [ChaseMapper](https://github.com/projecthorus/chasemapper) and the [horusdemodlib](https://github.com/projecthorus/horusdemodlib/wiki) decoder.
+
+**Warning: The latest version of Raspbian (Bookworm) may have stability issues. I'd probably recommend using the previous version (Bullseye - listed as 'Raspberry Pi OS - Legacy' in the RPI Imager) for now.**
 
 ## Hardware Used
 * Raspberry Pi 3B or newer
@@ -23,7 +25,7 @@ These are some rough notes I put together while building up a Raspberry Pi for u
 
 ## Installing Raspbian
 * I used the [Raspberry Pi Imager](https://core-electronics.com.au/guides/raspberry-pi-imager/)
-* I used the Raspbian 32-bit Lite OS (available from the Operating system selection, under "Raspberry Pi OS (Other)". If you're running a RPi 3B+ or a Pi 4 then you can use the 64-bit image.
+* I used the Raspbian 32-bit Lite OS (available from the Operating system selection, under "Raspberry Pi OS (Other)". If you're running a RPi 3B+ or a Pi 4 then you can use the 64-bit image. I'd probably suggest using the Legacy version of Raspberry Pi OS for now.
 * Within the Imager options (gear icon) I also configured:
   * Enabled SSH, and set the user to `pi` and password to `raspberry`.
   * Enabled WiFi, and configured my home wifi network. The RPi3 only does 2.4 GHz WiFi.
@@ -265,6 +267,7 @@ You can then Ctrl-C this.
 This should also upload telemetry which should be visible on the SondeHub-Amateur tracker, assuming your payload has GPS lock.
 
 ### Starting up the decoder on boot
+**TODO: Replace this section with a systemd script. Example [here](https://gist.github.com/darksidelemm/084846299776848203f87e79e3ab73b3)**
 
 Edit /etc/rc.local using `sudo nano /etc/rc.local` and add the following lines *above* the `exit 0` line:
 
@@ -278,8 +281,25 @@ Now, reboot (`sudo reboot`), then once rebooted, open up the ChaseMapper web int
 
 ## Final Setup and Usage on the day
 
-### Adding another WiFi Network (Raspbian Bookworm)
+### Adding another WiFi Network (Raspbian Bullseye)
 Once you know what wifi network you're going to run the RPi off on the day (e.g. some kind of 4G hotspot), you're going to need to setup the RPi to connect to this.
+
+Under Bullseye adding another Wifi network is fairly easy. All we have to do is edit the /etc/wpa_supplicant/wpa_supplicant.conf file, e.g. `sudo nano /etc/wpa_suplicant/wpa_supplicant.conf`
+
+Add a new section to the file like this:
+```
+network={
+	ssid="YourWifiSSID"
+	psk="yourwifipassword"
+priority=2
+}
+```
+A higher priority number makes your RPi preferentially connect to that network. Useful if you want to test connecting to a mobile hotspot while at home where your 'setup' network is still active!
+
+Save and reboot for this to take effect.
+
+### Adding another WiFi Network (Raspbian Bookworm)
+Under Raspbian Bookworm, things have changed and we now have to deal with Network Manager...
 
 If you can somehow get into your RPi via SSH (e.g. via ethernet), the you may be able to use the [nmcli utility to connect](https://www.makeuseof.com/connect-to-wifi-with-nmcli/)
 
