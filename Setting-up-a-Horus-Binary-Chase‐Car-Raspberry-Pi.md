@@ -267,7 +267,7 @@ You can then Ctrl-C this.
 This should also upload telemetry which should be visible on the SondeHub-Amateur tracker, assuming your payload has GPS lock.
 
 ### Starting up the decoder on boot
-**TODO: Replace this section with a systemd script. Example [here](https://gist.github.com/darksidelemm/084846299776848203f87e79e3ab73b3)**
+**TODO: Replace this section with a systemd service. Example service file [here](https://gist.github.com/darksidelemm/084846299776848203f87e79e3ab73b3)**
 
 Edit /etc/rc.local using `sudo nano /etc/rc.local` and add the following lines *above* the `exit 0` line:
 
