@@ -267,15 +267,8 @@ You can then Ctrl-C this.
 This should also upload telemetry which should be visible on the SondeHub-Amateur tracker, assuming your payload has GPS lock.
 
 ### Starting up the decoder on boot
-**TODO: Replace this section with a systemd service. Example service file [here](https://gist.github.com/darksidelemm/084846299776848203f87e79e3ab73b3)**
 
-Edit /etc/rc.local using `sudo nano /etc/rc.local` and add the following lines *above* the `exit 0` line:
-
-```
-sleep 30
-su - pi -c "screen -dm -S horus /home/pi/horusdemodlib/start_dual_4fsk.sh"
-```
-This gives a little time for the RPi to get network connectivity before the Horus Demod tries to start up and download files from SondeHub.
+Refer horusdemodlib guide to startup using systemd here: https://github.com/projecthorus/horusdemodlib/wiki/1.2--Raspberry-Pi-'Headless'-RX-Guide#systemd-based-startup
 
 Now, reboot (`sudo reboot`), then once rebooted, open up the ChaseMapper web interface and confirm you are receiving telemetry!
 
