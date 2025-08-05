@@ -14,7 +14,7 @@ These are some rough notes I put together while building up a Raspberry Pi for u
   * Other brands/versions will probably work OK, just watch out for driver issues with the very recent units (e.g. the RTLSDR v4) that may require you to compile the rtlsdr drivers from source. With the v3 you won't have these problems.
 * Antenna for 434 MHz
   * Lots of options to choose from here. I'd suggest something with lower gain like a 1/4-wave. Too high gain and you may have trouble receiving signals from very high elevations.
-  * Commercial antennas from Diamond, e.g. the [MR77](https://www.diamondantenna.net/mr77.html) are suitable.
+  * Commercial antennas from Diamond, e.g. the [MR77](https://www.diamondantenna.net/mr77.html) are suitable. Get the version with the SMA connector.
   * Even cheapie [1/4-wave magmounts from Aliexpress](https://vi.aliexpress.com/item/32830177545.html) can be good enough for this!
 * USB GPS Receiver
   * I use [these uBlox-based units from Core Electronics](https://core-electronics.com.au/usb-gps-receiver-2m-extension-cable.html)
@@ -25,7 +25,7 @@ These are some rough notes I put together while building up a Raspberry Pi for u
 
 ## Installing Raspbian
 * I used the [Raspberry Pi Imager](https://core-electronics.com.au/guides/raspberry-pi-imager/)
-* I used the Raspbian 32-bit Lite OS (available from the Operating system selection, under "Raspberry Pi OS (Other)". If you're running a RPi 3B+ or a Pi 4 then you can use the 64-bit image. I'd probably suggest using the Legacy version of Raspberry Pi OS for now.
+* I used the Raspbian 32-bit Lite OS (available from the Operating system selection, under "Raspberry Pi OS (Other)". If you're running a RPi 3B+ or a Pi 4 then I recommend using the 64-bit image. I'd probably suggest using the Legacy version of Raspberry Pi OS for now (Bullseye).
 * Within the Imager options (gear icon) I also configured:
   * Enabled SSH, and set the user to `pi` and password to `raspberry`.
   * Enabled WiFi, and configured my home wifi network. The RPi3 only does 2.4 GHz WiFi.
@@ -136,8 +136,8 @@ curl -o ~/chasemapper/horusmapper.cfg curl -o test.cfg https://gist.githubuserco
 ```
 ... though please change the `habitat_call` setting!!!
 
-### Offline Maps (Offline)
-There's some notes on offline map downloading here: https://github.com/projecthorus/chasemapper?tab=readme-ov-file#offline-mapping
+### Offline Maps
+This is not strictly necessary, though if you know you're going out of phone coverage then it can be useful to have some map tiles available offline. There's some notes on offline map downloading here: https://github.com/projecthorus/chasemapper?tab=readme-ov-file#offline-mapping
 
 If you have downloaded maps, these need to be placed into the /home/pi/Maps/ directory.
 
