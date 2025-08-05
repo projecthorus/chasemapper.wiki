@@ -6,7 +6,7 @@ These are some rough notes I put together while building up a Raspberry Pi for u
 
 ## Hardware Used
 * Raspberry Pi 3B or newer
-  * A RPi 3B or newer will work fine.
+  * A RPi 3B or newer will work fine. Get a case for it!
   * Watch out with the newer higher-power units, as these can overheat. 
   * Also make sure whatever unit you buy will work on the WiFi band your hotspot uses! Some RPi's won't do 5GHz WiFi.
 * RTLSDR
@@ -20,7 +20,8 @@ These are some rough notes I put together while building up a Raspberry Pi for u
   * I use [these uBlox-based units from Core Electronics](https://core-electronics.com.au/usb-gps-receiver-2m-extension-cable.html)
 * Some kind of power supply for your RPi
   * Various USB battery banks will work. Make sure you have some idea of how long they will last!
-* A 3G/4G/5G WiFi hotspot for your RPi to connect to.
+  * Alternative you could run it from your car, but be careful that it doesn't power off when you turn your car off!
+* A 3G/4G/5G WiFi hotspot for your RPi to connect to for internet access.
 * A tablet computer or some other computer (7" or bigger screen recommended) to display the ChaseMapper webpage.
 
 ## Installing Raspbian
