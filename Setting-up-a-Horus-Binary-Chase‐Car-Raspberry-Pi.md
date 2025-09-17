@@ -355,11 +355,11 @@ Reboot, and hopefully your RPi will jump onto the right network.
 Core Electronics:
  * GPS Receiver: https://core-electronics.com.au/usb-gps-receiver-2m-extension-cable.html
  * Raspberry Pi 3 (Less RFI)
-  * Pi 3: https://core-electronics.com.au/raspberry-pi-3-model-b-plus.html
-  * Pi 3 Case: https://core-electronics.com.au/raspberry-pi-3-model-b-enclosure-black-official.html
+   * Pi 3: https://core-electronics.com.au/raspberry-pi-3-model-b-plus.html
+   * Pi 3 Case: https://core-electronics.com.au/raspberry-pi-3-model-b-enclosure-black-official.html
  * Raspberry Pi 4 (More CPU, not really needed for Horus Binary):
-  * Pi 4: https://core-electronics.com.au/raspberry-pi-4-model-b-2gb.html
-  * Pi 4 Case: https://core-electronics.com.au/dual-fan-aluminium-heatsink-case-for-raspberry-pi-4-black.html
+   * Pi 4: https://core-electronics.com.au/raspberry-pi-4-model-b-2gb.html
+   * Pi 4 Case: https://core-electronics.com.au/dual-fan-aluminium-heatsink-case-for-raspberry-pi-4-black.html
 
 Officeworks:
  * SanDisk High Endurance microSD Card (64GB): https://www.officeworks.com.au/shop/officeworks/p/sandisk-64gb-high-endurance-microsdxc-memory-card-sdsqqnr64?scrollTop=false
