@@ -348,3 +348,30 @@ Reboot, and hopefully your RPi will jump onto the right network.
 * Keep an eye on the predicted landing location, and head that way ASAP!
 * After balloon burst, the prediction will go a bit wild while the payloads are in their initial descent. This will stabilise after a few minutes.
 * Keep following that predicted landing location! With luck you'll be in place to either watch the payloads land, or at least be close enough to get a telemetry position very close to the landing spot.
+
+
+## Shopping Lists (Australia)
+
+Core Electronics:
+ * GPS Receiver: https://core-electronics.com.au/usb-gps-receiver-2m-extension-cable.html
+ * Raspberry Pi 3 (Less RFI)
+  * Pi 3: https://core-electronics.com.au/raspberry-pi-3-model-b-plus.html
+  * Pi 3 Case: https://core-electronics.com.au/raspberry-pi-3-model-b-enclosure-black-official.html
+ * Raspberry Pi 4 (More CPU, not really needed for Horus Binary):
+  * Pi 4: https://core-electronics.com.au/raspberry-pi-4-model-b-2gb.html
+  * Pi 4 Case: https://core-electronics.com.au/dual-fan-aluminium-heatsink-case-for-raspberry-pi-4-black.html
+
+Officeworks:
+ * SanDisk High Endurance microSD Card (64GB): https://www.officeworks.com.au/shop/officeworks/p/sandisk-64gb-high-endurance-microsdxc-memory-card-sdsqqnr64?scrollTop=false
+  * 32GB cards are fine too, get whatever is in stock.
+
+RTLSDR Blog:
+ * RTLSDR v3: https://www.rtl-sdr.com/buy-rtl-sdr-dvb-t-dongles/?add-to-cart=17877
+
+Amazon:
+ * Short USB3 Extension cable: https://www.amazon.com.au/tunghey-Extension-Material-Transfer-Compatible/dp/B0CR5T7KGK
+ * Short USB-MicroUSB cable (For Pi 3 power): https://www.amazon.com.au/GHNTJAP-Charging-Android-Charger-Compatible/dp/B0F4NDXDXR
+ * Short USB-USBC Cable (For Pi 4 Power): https://www.amazon.com.au/dp/B0DKJJ6Y68
+
+Aliexpress:
+ * (Link to magmount antenna - these seem to keep changing)
