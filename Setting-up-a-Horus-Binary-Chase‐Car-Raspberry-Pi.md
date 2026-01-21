@@ -184,19 +184,8 @@ cd horusdemodlib
 ```
 
 ```console
-mkdir build
-cd build
-cmake ..
-make
-ctest   (which should result in output ending in '100% tests passed', though it appears the RTTY ctests are currently failing. As long as the horus-binary ones pass we're OK...)
-sudo make install
-cd ../
-```
-
-```console
 python3 -m venv venv
 . venv/bin/activate
-pip install -r requirements.txt
 pip install horusdemodlib
 ```
 
