@@ -1,8 +1,8 @@
-**Last Updated:** 2024-12-28
+**Last Updated:** 2026-02-03
 
 These are some rough notes I put together while building up a Raspberry Pi for use by a visitor who was wanting to chase a balloon launch flying a Horus Binary tracking payload. They describe the steps required in setting up a Raspberry Pi from scratch with both [ChaseMapper](https://github.com/projecthorus/chasemapper) and the [horusdemodlib](https://github.com/projecthorus/horusdemodlib/wiki) decoder.
 
-**Warning: The latest version of Raspbian (Bookworm) may have stability issues. I'd probably recommend using the previous version (Bullseye - listed as 'Raspberry Pi OS - Legacy' in the RPI Imager) for now.**
+**Warning: Newer versions of raspbian may have issues switching between WiFi networks.**
 
 ## Hardware Used
 * Raspberry Pi 3B or newer
@@ -26,7 +26,7 @@ These are some rough notes I put together while building up a Raspberry Pi for u
 
 ## Installing Raspbian
 * I used the [Raspberry Pi Imager](https://core-electronics.com.au/guides/raspberry-pi-imager/)
-* I used the Raspbian 32-bit Lite OS (available from the Operating system selection, under "Raspberry Pi OS (Other)". If you're running a RPi 3B+ or a Pi 4 then I recommend using the 64-bit image. I'd probably suggest using the Legacy version of Raspberry Pi OS for now (Bullseye).
+* I used the Raspbian 32-bit Lite OS (available from the Operating system selection, under "Raspberry Pi OS (Other)". If you're running a RPi 3B+ or a Pi 4 then I recommend using the 64-bit image. 
 * Within the Imager options (gear icon) I also configured:
   * Enabled SSH, and set the user to `pi` and password to `raspberry`.
   * Enabled WiFi, and configured my home wifi network. The RPi3 only does 2.4 GHz WiFi.
@@ -47,14 +47,24 @@ sudo apt-get upgrade
 
 Install the packages we need for HorusBinary:
 ```console
-sudo apt-get install cmake build-essential libusb-1.0-0-dev git python3-venv python3-crcmod python3-requests python3-pip sox bc rtl-sdr libatlas-base-dev libopenblas-dev screen
+sudo apt-get install cmake build-essential libusb-1.0-0-dev git python3-venv python3-pip python3-dev python3-cffi libffi-dev sox bc rtl-sdr
 ```
 
 Install docker (which we need for Chasemapper):
-```console
+
+If you are running Raspbian/Debian Trixie, the Raspbian-provided version of docker works fine, and you can install this with:
+```
+sudo apt-get install docker.io
+```
+
+If running an older distribution (Debian/Raspbian bookworm or older), we recommend installing the latest version of docker using their  [convenience script](https://docs.docker.com/engine/install/debian/#install-using-the-convenience-script):
+
+```sh
+sudo apt-get remove docker-engine docker docker.io docker-ce docker-ce-cli docker-compose-plugin
 curl -fsSL https://get.docker.com -o get-docker.sh
 sudo sh get-docker.sh
 ```
+
 
 Setup some permissions required for the pi user to be able to access serial ports, docker, and the RTLSDR:
 ```console
@@ -281,7 +291,7 @@ A higher priority number makes your RPi preferentially connect to that network. 
 
 Save and reboot for this to take effect.
 
-### Adding another WiFi Network (Raspbian Bookworm)
+### Adding another WiFi Network (Raspbian Bookworm/Trixie)
 Under Raspbian Bookworm, things have changed and we now have to deal with Network Manager...
 
 If you can somehow get into your RPi via SSH (e.g. via ethernet), the you may be able to use the [nmcli utility to connect](https://www.makeuseof.com/connect-to-wifi-with-nmcli/)
