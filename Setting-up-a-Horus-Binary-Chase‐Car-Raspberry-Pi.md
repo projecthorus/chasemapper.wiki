@@ -306,7 +306,7 @@ Create a new wifi connection setting file: `sudo nano /etc/NetworkManager/system
 id=wifi
 uuid=95b17351-297c-4d9c-90f9-669d3ab81464
 type=wifi
-autoconnect_priority=2
+autoconnect-priority=2
 [wifi]
 mode=infrastructure
 ssid=YOUR_SSID_HERE
@@ -321,7 +321,7 @@ method=auto
 key-mgmt=wpa-psk
 psk=YOUR_PASSWORD_HERE
 ```
-Note: The autoconnect_priority setting tells Network Manager to prefer this connection over the default connection you set up with RPi Imager. Higher number = higher priority, with the default value being 0.
+Note: The autoconnect-priority setting tells Network Manager to prefer this connection over the default connection you set up with RPi Imager. Higher number = higher priority, with the default value being 0.
 
 This file then need to have its permissions modified for Network Manager to be happy with it:
 ```
