@@ -1,4 +1,4 @@
-**Last Updated:** 2026-02-03
+**Last Updated:** 2026-06-12
 
 These are some rough notes I put together while building up a Raspberry Pi for use by a visitor who was wanting to chase a balloon launch flying a Horus Binary tracking payload. They describe the steps required in setting up a Raspberry Pi from scratch with both [ChaseMapper](https://github.com/projecthorus/chasemapper) and the [horusdemodlib](https://github.com/projecthorus/horusdemodlib/wiki) decoder.
 
@@ -11,7 +11,7 @@ These are some rough notes I put together while building up a Raspberry Pi for u
   * Also make sure whatever unit you buy will work on the WiFi band your hotspot uses! Some RPi's won't do 5GHz WiFi.
 * RTLSDR
   * I generally use the [RTLSDR v3](https://www.rtl-sdr.com/tag/buy/) units.
-  * Other brands/versions will probably work OK, just watch out for driver issues with the very recent units (e.g. the RTLSDR v4) that may require you to compile the rtlsdr drivers from source. With the v3 you won't have these problems.
+  * There are also good kits of RTLSDRs and antennas available on Amazon (e.g. "Nooelec RTL-SDR v5 Bundle")
 * Antenna for 434 MHz
   * Lots of options to choose from here. I'd suggest something with lower gain like a 1/4-wave. Too high gain and you may have trouble receiving signals from very high elevations.
   * Commercial antennas from Diamond, e.g. the [MR77](https://www.diamondantenna.net/mr77.html) are suitable. Get the version with the SMA connector.
@@ -26,12 +26,12 @@ These are some rough notes I put together while building up a Raspberry Pi for u
 
 ## Installing Raspbian
 * I used the [Raspberry Pi Imager](https://core-electronics.com.au/guides/raspberry-pi-imager/)
-* I used the Raspbian 32-bit Lite OS (available from the Operating system selection, under "Raspberry Pi OS (Other)". If you're running a RPi 3B+ or a Pi 4 then I recommend using the 64-bit image. 
+* I used the Raspbian 64-bit Lite OS (available from the Operating system selection, under "Raspberry Pi OS (Other)". If you are running a older RPi (RPi 3 or older) then you will need to use a 32-bit image.
 * Within the Imager options (gear icon) I also configured:
   * Enabled SSH, and set the user to `pi` and password to `raspberry`.
-  * Enabled WiFi, and configured my home wifi network. The RPi3 only does 2.4 GHz WiFi.
+  * Enabled WiFi, and configured my home wifi network. Note that the RPi 3 only does 2.4 GHz WiFi, but newer versions should also do 5 GHz.
   * Set the hostname to `chasebox` (so I can spot the RPi easily on my DHCP server)
-* I then wrote the image to a 32GB Sandisk Pro MicroSD Card.
+* I then wrote the image to a 64GB Sandisk High Endurance MicroSD Card.
 
 ## RPi Initial Setup
 * Found the RPi's IP address from my local DHCP server info.
@@ -173,6 +173,8 @@ The log output from the docker image can be checked for errors using:
 ```console
 docker logs chasemapper
 ```
+Pay close attention to the start of the log, as this will expose any errors in parsing the config file. If the config file cannot be parsed correctly, chasemapper will revert to defaults which may result in things like GPS connectivity breaking.
+
 
 Confirm the chasemapper web interface is accessible by visiting http://<your_pi_ip>:5001 in a web browser.
 
