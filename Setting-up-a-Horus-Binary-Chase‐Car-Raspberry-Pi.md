@@ -333,6 +333,18 @@ If you want to add multiple connection options, you can create multiple .nmconne
 
 Reboot, and hopefully your RPi will jump onto the right network.
 
+### Problems with Network Manager and Raspbian Trixie
+This issue has hit me a few times: https://github.com/raspberrypi/trixie-feedback/issues/99
+Basically, after a random amount of reboots, the RPi doesn't connect to wifi anymore. Some issue during startup resulting in netplan profiles files getting truncated.
+Temp fix is to pull the microSD card, plug it into a computer, and edit the meta-data file on the bootfs partition. 
+Change the 'instance-id' number, e.g:
+```
+instance-id: rpi-imager-1787362126833 <-- change this number
+```
+
+Plug the microSD card back in, and the Pi should go through a reboot and reconfiguration process, and end up back on the wifi network.
+
+
 ### Things to do/check before you launch your balloon!
 * Turn on your tracking payloads a good 30 min before launch.
 * Set the wind model downloading.
