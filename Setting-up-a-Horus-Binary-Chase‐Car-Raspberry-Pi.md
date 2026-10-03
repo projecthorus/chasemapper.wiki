@@ -344,6 +344,7 @@ instance-id: rpi-imager-1787362126833 <-- change this number
 
 Plug the microSD card back in, and the Pi should go through a reboot and reconfiguration process, and end up back on the wifi network.
 
+This script may help stop this happening: https://raw.githubusercontent.com/juchong/ThePilotChannel/refs/heads/main/deploy/harden-wifi.sh
 
 ### Things to do/check before you launch your balloon!
 * Turn on your tracking payloads a good 30 min before launch.
